@@ -323,9 +323,11 @@ class SafeRoutesAnalysis:
             with open(key_path) as key_file:
                 query += "&key=" + key_file.read().strip()
         else:
-            self.message("No census_key.txt found - using the API without a key")
-
-
+            saved = os.path.join(self.home_dir, "acs_dc_blockgroups.json")
+            self.message("No census_key.txt - using saved ACS data")
+            with open(saved) as saved_file:
+                return json.load(saved_file)
+            
         response = requests.get(ACS_URL + query, timeout=120)
         response.raise_for_status()
         try:
